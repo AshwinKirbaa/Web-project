@@ -1,0 +1,487 @@
+<!-- detail.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tour Details</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:linear-gradient(to right,#001219,#005f73);
+            color:white;
+            min-height:100vh;
+            padding:40px;
+        }
+
+        .container{
+            width:100%;
+            max-width:1000px;
+            margin:auto;
+            background:rgba(255,255,255,0.1);
+            backdrop-filter:blur(20px);
+            padding:40px;
+            border-radius:25px;
+            border:1px solid rgba(255,255,255,0.2);
+            box-shadow:0 20px 40px rgba(0,0,0,0.4);
+            animation:fadeUp 1s ease;
+        }
+
+        @keyframes fadeUp{
+
+            from{
+                opacity:0;
+                transform:translateY(50px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        h1{
+            font-size:50px;
+            margin-bottom:20px;
+            color:#94d2bd;
+            text-align:center;
+        }
+
+        .main-image{
+            width:100%;
+            height:400px;
+            object-fit:cover;
+            border-radius:20px;
+            margin-bottom:30px;
+        }
+
+        .info-box{
+            background:rgba(255,255,255,0.12);
+            padding:25px;
+            border-radius:20px;
+            margin-bottom:25px;
+            transition:0.4s;
+        }
+
+        .info-box:hover{
+            transform:translateY(-5px);
+        }
+
+        h2{
+            margin-bottom:15px;
+            color:#ffd166;
+        }
+
+        p{
+            font-size:18px;
+            line-height:1.8;
+        }
+
+        ul{
+            margin-left:25px;
+            margin-top:10px;
+        }
+
+        li{
+            margin-bottom:10px;
+            font-size:18px;
+        }
+
+        .contact{
+            margin-top:30px;
+            background:rgba(255,255,255,0.12);
+            padding:25px;
+            border-radius:20px;
+        }
+
+        button{
+            margin-top:30px;
+            padding:14px 30px;
+            border:none;
+            border-radius:12px;
+            background:linear-gradient(to right,#00b4d8,#0077b6);
+            color:white;
+            font-size:16px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.4s;
+        }
+
+        button:hover{
+            transform:translateY(-3px);
+            box-shadow:0 10px 20px rgba(0,0,0,0.3);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 id="placeName"></h1>
+
+    <img id="placeImage" class="main-image">
+
+    <div class="info-box">
+
+        <h2>Travel Information</h2>
+
+        <p id="days"></p>
+
+        <p id="budget"></p>
+
+        <p id="package"></p>
+
+    </div>
+
+    <div class="info-box">
+
+        <h2>About The Location</h2>
+
+        <p id="description"></p>
+
+    </div>
+
+    <div class="info-box">
+
+        <h2>Top Places To Visit</h2>
+
+        <ul id="placesToVisit"></ul>
+
+    </div>
+
+    <div class="info-box">
+
+        <h2>Location Overview</h2>
+
+        <p>
+            Explore the destination with beautiful landscapes,
+            tourist attractions, local culture, adventure activities,
+            and unforgettable travel experiences.
+        </p>
+
+    </div>
+
+    <div class="contact">
+
+        <h2>Contact Information</h2>
+
+        <p><b>Phone:</b> +91 9876543210</p>
+
+        <p><b>Email:</b> monsoontourism@gmail.com</p>
+
+        <p><b>Location:</b> Chennai, Tamil Nadu</p>
+
+    </div>
+
+    <button onclick="goBack()">Back</button>
+
+</div>
+
+<script>
+
+    let places = {
+
+        Goa : {
+
+            days : "4 Days / 3 Nights",
+
+            budget : "₹15,000 - ₹40,000",
+
+            package : "Beach Resort Package",
+
+            description :
+            "Goa is famous for beaches, nightlife, water sports, and Portuguese culture.",
+
+            visit : [
+                "Baga Beach",
+                "Calangute Beach",
+                "Fort Aguada",
+                "Dudhsagar Falls"
+            ],
+
+            image :
+            "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=1200"
+        },
+
+        Manali : {
+
+            days : "5 Days / 4 Nights",
+
+            budget : "₹20,000 - ₹50,000",
+
+            package : "Snow Adventure Package",
+
+            description :
+            "Manali is a beautiful hill station known for snow mountains and adventure sports.",
+
+            visit : [
+                "Solang Valley",
+                "Rohtang Pass",
+                "Hadimba Temple",
+                "Mall Road"
+            ],
+
+            image :
+            "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=1200"
+        },
+
+        Kerala : {
+
+            days : "6 Days / 5 Nights",
+
+            budget : "₹18,000 - ₹45,000",
+
+            package : "Houseboat Nature Package",
+
+            description :
+            "Kerala is famous for backwaters, tea plantations, wildlife, and beaches.",
+
+            visit : [
+                "Alleppey",
+                "Munnar",
+                "Wayanad",
+                "Kovalam Beach"
+            ],
+
+            image :
+            "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=1200"
+        },
+
+        Kashmir : {
+
+            days : "6 Days / 5 Nights",
+
+            budget : "₹25,000 - ₹60,000",
+
+            package : "Paradise Valley Package",
+
+            description :
+            "Kashmir is known for valleys, snow mountains, lakes, and gardens.",
+
+            visit : [
+                "Dal Lake",
+                "Gulmarg",
+                "Sonmarg",
+                "Pahalgam"
+            ],
+
+            image :
+            "https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=1200"
+        },
+
+        Ooty : {
+
+            days : "3 Days / 2 Nights",
+
+            budget : "₹10,000 - ₹25,000",
+
+            package : "Hill Station Package",
+
+            description :
+            "Ooty is a cool hill station famous for tea gardens and lakes.",
+
+            visit : [
+                "Ooty Lake",
+                "Botanical Garden",
+                "Doddabetta Peak",
+                "Tea Factory"
+            ],
+
+            image :
+            "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200"
+        },
+
+        Andaman : {
+
+            days : "5 Days / 4 Nights",
+
+            budget : "₹30,000 - ₹70,000",
+
+            package : "Island Beach Package",
+
+            description :
+            "Andaman is famous for crystal clear beaches and water adventures.",
+
+            visit : [
+                "Radhanagar Beach",
+                "Cellular Jail",
+                "Ross Island",
+                "Scuba Diving"
+            ],
+
+            image :
+            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200"
+        },
+
+        Jaipur : {
+
+            days : "4 Days / 3 Nights",
+
+            budget : "₹15,000 - ₹35,000",
+
+            package : "Royal Heritage Package",
+
+            description :
+            "Jaipur is famous for palaces, forts, culture, and shopping.",
+
+            visit : [
+                "Hawa Mahal",
+                "Amber Fort",
+                "City Palace",
+                "Jantar Mantar"
+            ],
+
+            image :
+            "https://images.unsplash.com/photo-1477587458883-47145ed94245?w=1200"
+        },
+
+        Bangalore : {
+
+            days : "3 Days / 2 Nights",
+
+            budget : "₹12,000 - ₹28,000",
+
+            package : "City Explorer Package",
+
+            description :
+            "Bangalore is known for pleasant weather, gardens, cafes, and nightlife.",
+
+            visit : [
+                "Lalbagh",
+                "Cubbon Park",
+                "Bangalore Palace",
+                "MG Road"
+            ],
+
+            image :
+            "https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=1200"
+        },
+
+        Chennai : {
+
+            days : "3 Days / 2 Nights",
+
+            budget : "₹10,000 - ₹25,000",
+
+            package : "Beach City Package",
+
+            description :
+            "Chennai is famous for Marina Beach, temples, and South Indian culture.",
+
+            visit : [
+                "Marina Beach",
+                "Kapaleeshwarar Temple",
+                "Mahabalipuram",
+                "VGP Marine Kingdom"
+            ],
+
+            image :
+            "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1200"
+        },
+
+        Coorg : {
+
+            days : "4 Days / 3 Nights",
+
+            budget : "₹15,000 - ₹30,000",
+
+            package : "Nature Package",
+
+            description :
+            "Coorg is famous for coffee plantations, waterfalls, and greenery.",
+
+            visit : [
+                "Abbey Falls",
+                "Raja Seat",
+                "Dubare Elephant Camp",
+                "Coffee Estates"
+            ],
+
+            image :
+            "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1200"
+        },
+
+        Munnar : {
+
+            days : "4 Days / 3 Nights",
+
+            budget : "₹16,000 - ₹32,000",
+
+            package : "Tea Valley Package",
+
+            description :
+            "Munnar is famous for tea plantations, hills, and waterfalls.",
+
+            visit : [
+                "Tea Museum",
+                "Mattupetty Dam",
+                "Echo Point",
+                "Eravikulam National Park"
+            ],
+
+            image :
+            "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=1200"
+        }
+
+    };
+
+    let place = localStorage.getItem("selectedPlace");
+
+    if(places[place]){
+
+        document.getElementById("placeName").innerHTML = place;
+
+        document.getElementById("days").innerHTML =
+        "<b>Travel Days:</b> " + places[place].days;
+
+        document.getElementById("budget").innerHTML =
+        "<b>Budget:</b> " + places[place].budget;
+
+        document.getElementById("package").innerHTML =
+        "<b>Package:</b> " + places[place].package;
+
+        document.getElementById("description").innerHTML =
+        places[place].description;
+
+        document.getElementById("placeImage").src =
+        places[place].image;
+
+        let placesList = "";
+
+        places[place].visit.forEach(function(item){
+
+            placesList += "<li>" + item + "</li>";
+        });
+
+        document.getElementById("placesToVisit").innerHTML =
+        placesList;
+    }
+
+    function goBack(){
+
+        window.location.href = "index.html";
+    }
+
+</script>
+
+</body>
+</html>

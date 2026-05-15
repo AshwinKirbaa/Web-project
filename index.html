@@ -1,0 +1,434 @@
+<!-- index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MONSOON TOURISM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#081b29;
+            color:white;
+        }
+
+        header{
+            height:60vh;
+
+            background:
+            linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.6)),
+            url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600');
+
+            background-size:cover;
+            background-position:center;
+
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+
+            animation:zoomBg 12s infinite alternate;
+        }
+
+        @keyframes zoomBg{
+
+            from{
+                background-size:100%;
+            }
+
+            to{
+                background-size:110%;
+            }
+        }
+
+        header h1{
+            font-size:60px;
+            margin-bottom:15px;
+            animation:slideDown 1s ease;
+        }
+
+        header p{
+            font-size:20px;
+            color:#d9d9d9;
+            animation:fadeIn 2s ease;
+        }
+
+        @keyframes slideDown{
+
+            from{
+                opacity:0;
+                transform:translateY(-50px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @keyframes fadeIn{
+
+            from{
+                opacity:0;
+            }
+
+            to{
+                opacity:1;
+            }
+        }
+
+        .places{
+            width:90%;
+            margin:auto;
+            margin-top:-80px;
+            padding-bottom:40px;
+
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:30px;
+        }
+
+        .card{
+            background:white;
+            border-radius:25px;
+            overflow:hidden;
+            box-shadow:0 15px 30px rgba(0,0,0,0.3);
+            cursor:pointer;
+            transition:0.5s;
+            color:black;
+            position:relative;
+        }
+
+        .card:hover{
+            transform:translateY(-12px) scale(1.03);
+        }
+
+        .card img{
+            width:100%;
+            height:230px;
+            object-fit:cover;
+            transition:0.5s;
+        }
+
+        .card:hover img{
+            transform:scale(1.1);
+        }
+
+        .card-content{
+            padding:20px;
+        }
+
+        .card h2{
+            margin-bottom:10px;
+            font-size:28px;
+        }
+
+        .card p{
+            color:#555;
+            font-size:15px;
+            line-height:1.6;
+        }
+
+        .badge{
+            position:absolute;
+            top:15px;
+            right:15px;
+            color:white;
+            padding:8px 15px;
+            border-radius:30px;
+            font-size:13px;
+            font-weight:600;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>MONSOON TOURISM</h1>
+
+    <p>Choose Your Dream Destination</p>
+
+</header>
+
+<div class="places">
+
+    <!-- GOA -->
+
+    <div class="card" onclick="openPlace('Goa')">
+
+        <div class="badge" style="background:#38b000;">
+            ↑ Best Time
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800">
+
+        <div class="card-content">
+
+            <h2>Goa</h2>
+
+            <p>Enjoy beautiful beaches, nightlife, and luxury resorts.</p>
+
+        </div>
+
+    </div>
+
+    <!-- MANALI -->
+
+    <div class="card" onclick="openPlace('Manali')">
+
+        <div class="badge" style="background:#38b000;">
+            ↑ Snow Season
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800">
+
+        <div class="card-content">
+
+            <h2>Manali</h2>
+
+            <p>Experience snowy mountains and adventure sports.</p>
+
+        </div>
+
+    </div>
+
+    <!-- KERALA -->
+
+    <div class="card" onclick="openPlace('Kerala')">
+
+        <div class="badge" style="background:#38b000;">
+            ↑ Pleasant
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800">
+
+        <div class="card-content">
+
+            <h2>Kerala</h2>
+
+            <p>Relax in beautiful backwaters and green landscapes.</p>
+
+        </div>
+
+    </div>
+
+    <!-- KASHMIR -->
+
+    <div class="card" onclick="openPlace('Kashmir')">
+
+        <div class="badge" style="background:#38b000;">
+            ↑ Perfect Climate
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=800">
+
+        <div class="card-content">
+
+            <h2>Kashmir</h2>
+
+            <p>Discover paradise valleys and breathtaking mountains.</p>
+
+        </div>
+
+    </div>
+
+    <!-- OOTY -->
+
+    <div class="card" onclick="openPlace('Ooty')">
+
+        <div class="badge" style="background:#38b000;">
+            ↑ Cool Weather
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800">
+
+        <div class="card-content">
+
+            <h2>Ooty</h2>
+
+            <p>Enjoy cool weather and tea plantations.</p>
+
+        </div>
+
+    </div>
+
+    <!-- ANDAMAN -->
+
+    <div class="card" onclick="openPlace('Andaman')">
+
+        <div class="badge" style="background:#d00000;">
+            ↓ Heavy Heat
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800">
+
+        <div class="card-content">
+
+            <h2>Andaman</h2>
+
+            <p>Crystal clear beaches and water adventures await.</p>
+
+        </div>
+
+    </div>
+
+    <!-- JAIPUR -->
+
+    <div class="card" onclick="openPlace('Jaipur')">
+
+        <div class="badge" style="background:#d00000;">
+            ↓ Very Hot
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?w=800">
+
+        <div class="card-content">
+
+            <h2>Jaipur</h2>
+
+            <p>Royal palaces, forts, and Rajasthan heritage attractions.</p>
+
+        </div>
+
+    </div>
+
+    <!-- BANGALORE -->
+
+    <div class="card" onclick="openPlace('Bangalore')">
+
+        <div class="badge" style="background:#38b000;">
+            ↑ Best Climate
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=800">
+
+        <div class="card-content">
+
+            <h2>Bangalore</h2>
+
+            <p>Modern city with pleasant weather and green parks.</p>
+
+        </div>
+
+    </div>
+
+    <!-- LEH LADAKH -->
+
+    <div class="card" onclick="openPlace('Leh Ladakh')">
+
+        <div class="badge" style="background:#38b000;">
+            ↑ Adventure Time
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?w=800">
+
+        <div class="card-content">
+
+            <h2>Leh Ladakh</h2>
+
+            <p>Perfect for bikers and mountain adventure lovers.</p>
+
+        </div>
+
+    </div>
+
+    <!-- CHENNAI -->
+
+    <!-- REPLACE CHENNAI CARD WITH THIS -->
+
+    <div class="card" onclick="openPlace('Chennai')">
+
+        <div class="badge" style="background:#d00000;">
+            ↓ Humid Climate
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800">
+
+        <div class="card-content">
+
+            <h2>Chennai</h2>
+
+            <p>Beach city with temples and South Indian culture.</p>
+
+        </div>
+
+    </div>
+
+    <!-- COORG -->
+
+    <div class="card" onclick="openPlace('Coorg')">
+
+        <div class="badge" style="background:#38b000;">
+            ↑ Misty Weather
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=800">
+
+        <div class="card-content">
+
+            <h2>Coorg</h2>
+
+            <p>Beautiful coffee plantations and hill landscapes.</p>
+
+        </div>
+
+    </div>
+
+    <!-- ADD THIS EXTRA PLACE CARD BELOW COORG -->
+
+    <!-- REPLACE MUNNAR CARD WITH THIS -->
+
+    <div class="card" onclick="openPlace('Munnar')">
+
+        <div class="badge" style="background:#38b000;">
+            ↑ Fresh Climate
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=800">
+
+        <div class="card-content">
+
+            <h2>Munnar</h2>
+
+            <p>Tea plantations, waterfalls, and cool mountain weather.</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    function openPlace(place){
+
+        localStorage.setItem("selectedPlace", place);
+
+        window.location.href = "detail.html";
+    }
+
+</script>
+
+</body>
+</html>

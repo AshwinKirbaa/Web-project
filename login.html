@@ -1,0 +1,366 @@
+<!-- login.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MONSOON TOURISM LOGIN</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FIREBASE API -->
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            overflow:hidden;
+            background:linear-gradient(135deg,#001219,#005f73,#0a9396,#94d2bd);
+            position:relative;
+        }
+
+        body::before,
+        body::after{
+            content:"";
+            position:absolute;
+            width:500px;
+            height:500px;
+            border-radius:50%;
+            background:rgba(255,255,255,0.08);
+            animation:float 8s infinite alternate ease-in-out;
+        }
+
+        body::before{
+            top:-200px;
+            left:-150px;
+        }
+
+        body::after{
+            bottom:-200px;
+            right:-150px;
+            animation-delay:2s;
+        }
+
+        @keyframes float{
+
+            from{
+                transform:translateY(0px) rotate(0deg);
+            }
+
+            to{
+                transform:translateY(40px) rotate(20deg);
+            }
+        }
+
+        .login-box{
+            width:420px;
+            background:rgba(255,255,255,0.12);
+            backdrop-filter:blur(20px);
+            padding:40px;
+            border-radius:25px;
+            border:1px solid rgba(255,255,255,0.2);
+            box-shadow:0 15px 40px rgba(0,0,0,0.3);
+            color:white;
+            animation:fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn{
+
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:10px;
+            font-size:34px;
+            font-weight:700;
+        }
+
+        .subtitle{
+            text-align:center;
+            margin-bottom:30px;
+            color:#e0fbfc;
+            font-size:14px;
+        }
+
+        .tabs{
+            display:flex;
+            margin-bottom:25px;
+            background:rgba(255,255,255,0.1);
+            border-radius:12px;
+            overflow:hidden;
+        }
+
+        .tab-btn{
+            flex:1;
+            padding:12px;
+            border:none;
+            background:transparent;
+            color:white;
+            cursor:pointer;
+            font-size:15px;
+            transition:0.3s;
+        }
+
+        .active{
+            background:#00b4d8;
+        }
+
+        .form{
+            display:flex;
+            flex-direction:column;
+        }
+
+        input{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:12px;
+            margin-bottom:20px;
+            background:rgba(255,255,255,0.2);
+            color:white;
+            font-size:15px;
+            outline:none;
+        }
+
+        input::placeholder{
+            color:#d9d9d9;
+        }
+
+        .main-btn{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:12px;
+            background:linear-gradient(to right,#00b4d8,#0077b6);
+            color:white;
+            font-size:16px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .main-btn:hover{
+            transform:translateY(-2px);
+        }
+
+        .google-btn{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:12px;
+            background:white;
+            color:#333;
+            font-size:15px;
+            font-weight:600;
+            cursor:pointer;
+            margin-top:15px;
+            transition:0.3s;
+        }
+
+        .google-btn:hover{
+            transform:translateY(-2px);
+        }
+
+        .hidden{
+            display:none;
+        }
+
+        #error{
+            margin-top:15px;
+            text-align:center;
+            color:#ffb3b3;
+            font-size:14px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h1>MONSOON TOURISM</h1>
+
+    <p class="subtitle">
+        Explore Beautiful Destinations Across India
+    </p>
+
+    <div class="tabs">
+
+        <button class="tab-btn active" onclick="showLogin()">
+            Sign In
+        </button>
+
+        <button class="tab-btn" onclick="showSignup()">
+            Sign Up
+        </button>
+
+    </div>
+
+    <!-- LOGIN FORM -->
+
+    <div id="loginForm" class="form">
+
+        <input type="email"
+               id="loginEmail"
+               placeholder="Enter Email">
+
+        <input type="password"
+               id="loginPassword"
+               placeholder="Enter Password">
+
+        <button class="main-btn" onclick="login()">
+            Sign In
+        </button>
+
+    </div>
+
+    <!-- SIGNUP FORM -->
+
+    <div id="signupForm" class="form hidden">
+
+        <input type="text"
+               id="signupName"
+               placeholder="Full Name">
+
+        <input type="email"
+               id="signupEmail"
+               placeholder="Email">
+
+        <input type="password"
+               id="signupPassword"
+               placeholder="Create Password">
+
+        <button class="main-btn" onclick="signup()">
+            Create Account
+        </button>
+
+    </div>
+
+    <button class="google-btn" onclick="googleLogin()">
+        Continue with Google
+    </button>
+
+    <p id="error"></p>
+
+</div>
+
+<script>
+
+    function showLogin(){
+
+        document.getElementById("loginForm")
+        .classList.remove("hidden");
+
+        document.getElementById("signupForm")
+        .classList.add("hidden");
+
+        document.querySelectorAll(".tab-btn")[0]
+        .classList.add("active");
+
+        document.querySelectorAll(".tab-btn")[1]
+        .classList.remove("active");
+    }
+
+    function showSignup(){
+
+        document.getElementById("signupForm")
+        .classList.remove("hidden");
+
+        document.getElementById("loginForm")
+        .classList.add("hidden");
+
+        document.querySelectorAll(".tab-btn")[1]
+        .classList.add("active");
+
+        document.querySelectorAll(".tab-btn")[0]
+        .classList.remove("active");
+    }
+
+    function signup(){
+
+        let email =
+        document.getElementById("signupEmail").value;
+
+        let password =
+        document.getElementById("signupPassword").value;
+
+        localStorage.setItem("email", email);
+
+        localStorage.setItem("password", password);
+
+        alert("Signup Successful");
+
+        showLogin();
+    }
+
+    function login(){
+
+        let email =
+        document.getElementById("loginEmail").value;
+
+        let password =
+        document.getElementById("loginPassword").value;
+
+        let savedEmail =
+        localStorage.getItem("email");
+
+        let savedPassword =
+        localStorage.getItem("password");
+
+        if(email === savedEmail &&
+           password === savedPassword){
+
+            alert("Login Successful");
+
+            window.location.href = "index.html";
+        }
+
+        else{
+
+            document.getElementById("error").innerHTML =
+            "Invalid Email or Password";
+        }
+    }
+
+    function googleLogin(){
+
+        alert("Google Login Demo");
+
+        window.location.href = "index.html";
+    }
+
+</script>
+
+</body>
+</html>
