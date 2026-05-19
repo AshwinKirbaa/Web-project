@@ -1,34 +1,27 @@
-<!-- login.html -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
     <title>MONSOON TOURISM LOGIN</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- FIREBASE API -->
-
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+    <!-- FIREBASE -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
     <style>
-
         *{
             margin:0;
             padding:0;
             box-sizing:border-box;
             font-family:'Poppins',sans-serif;
         }
-
         body{
             height:100vh;
             display:flex;
@@ -38,7 +31,6 @@
             background:linear-gradient(135deg,#001219,#005f73,#0a9396,#94d2bd);
             position:relative;
         }
-
         body::before,
         body::after{
             content:"";
@@ -64,53 +56,56 @@
         @keyframes float{
 
             from{
-                transform:translateY(0px) rotate(0deg);
+                transform:translateY(0px)
+                          rotate(0deg);
             }
 
             to{
-                transform:translateY(40px) rotate(20deg);
+                transform:translateY(40px)
+                          rotate(20deg);
             }
         }
 
         .login-box{
+
             width:420px;
+
             background:rgba(255,255,255,0.12);
+
             backdrop-filter:blur(20px);
+
             padding:40px;
+
             border-radius:25px;
+
             border:1px solid rgba(255,255,255,0.2);
+
             box-shadow:0 15px 40px rgba(0,0,0,0.3);
             color:white;
             animation:fadeIn 1s ease;
         }
-
         @keyframes fadeIn{
-
             from{
                 opacity:0;
                 transform:translateY(30px);
             }
-
             to{
                 opacity:1;
                 transform:translateY(0);
             }
         }
-
         h1{
             text-align:center;
             margin-bottom:10px;
             font-size:34px;
             font-weight:700;
         }
-
         .subtitle{
             text-align:center;
             margin-bottom:30px;
             color:#e0fbfc;
             font-size:14px;
         }
-
         .tabs{
             display:flex;
             margin-bottom:25px;
@@ -118,7 +113,6 @@
             border-radius:12px;
             overflow:hidden;
         }
-
         .tab-btn{
             flex:1;
             padding:12px;
@@ -129,16 +123,13 @@
             font-size:15px;
             transition:0.3s;
         }
-
         .active{
             background:#00b4d8;
         }
-
         .form{
             display:flex;
             flex-direction:column;
         }
-
         input{
             width:100%;
             padding:15px;
@@ -150,11 +141,9 @@
             font-size:15px;
             outline:none;
         }
-
         input::placeholder{
             color:#d9d9d9;
         }
-
         .main-btn{
             width:100%;
             padding:15px;
@@ -172,32 +161,18 @@
             transform:translateY(-2px);
         }
 
-        .google-btn{
-            width:100%;
-            padding:14px;
-            border:none;
-            border-radius:12px;
-            background:white;
-            color:#333;
-            font-size:15px;
-            font-weight:600;
-            cursor:pointer;
-            margin-top:15px;
-            transition:0.3s;
-        }
-
-        .google-btn:hover{
-            transform:translateY(-2px);
-        }
-
         .hidden{
             display:none;
         }
 
         #error{
+
             margin-top:15px;
+
             text-align:center;
+
             color:#ffb3b3;
+
             font-size:14px;
         }
 
@@ -217,19 +192,26 @@
 
     <div class="tabs">
 
-        <button class="tab-btn active" onclick="showLogin()">
+        <button class="tab-btn active"
+                onclick="showLogin()">
+
             Sign In
+
         </button>
 
-        <button class="tab-btn" onclick="showSignup()">
+        <button class="tab-btn"
+                onclick="showSignup()">
+
             Sign Up
+
         </button>
 
     </div>
 
     <!-- LOGIN FORM -->
 
-    <div id="loginForm" class="form">
+    <div id="loginForm"
+         class="form">
 
         <input type="email"
                id="loginEmail"
@@ -239,15 +221,19 @@
                id="loginPassword"
                placeholder="Enter Password">
 
-        <button class="main-btn" onclick="login()">
+        <button class="main-btn"
+                onclick="login()">
+
             Sign In
+
         </button>
 
     </div>
 
     <!-- SIGNUP FORM -->
 
-    <div id="signupForm" class="form hidden">
+    <div id="signupForm"
+         class="form hidden">
 
         <input type="text"
                id="signupName"
@@ -255,27 +241,51 @@
 
         <input type="email"
                id="signupEmail"
-               placeholder="Email">
+               placeholder="Enter Email">
 
         <input type="password"
                id="signupPassword"
                placeholder="Create Password">
 
-        <button class="main-btn" onclick="signup()">
+        <button class="main-btn"
+                onclick="signup()">
+
             Create Account
+
         </button>
 
     </div>
-
-    <button class="google-btn" onclick="googleLogin()">
-        Continue with Google
-    </button>
 
     <p id="error"></p>
 
 </div>
 
 <script>
+
+    // FIREBASE CONFIG
+
+    const firebaseConfig = {
+
+        apiKey: "YOUR_API_KEY",
+
+        authDomain: "YOUR_PROJECT.firebaseapp.com",
+
+        projectId: "YOUR_PROJECT_ID",
+
+        storageBucket: "YOUR_PROJECT.appspot.com",
+
+        messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+
+        appId: "YOUR_APP_ID"
+    };
+
+    // INITIALIZE FIREBASE
+
+    firebase.initializeApp(firebaseConfig);
+
+    const auth = firebase.auth();
+
+    // SHOW LOGIN
 
     function showLogin(){
 
@@ -291,76 +301,49 @@
         document.querySelectorAll(".tab-btn")[1]
         .classList.remove("active");
     }
-
+    // SHOW SIGNUP
     function showSignup(){
-
         document.getElementById("signupForm")
         .classList.remove("hidden");
-
         document.getElementById("loginForm")
         .classList.add("hidden");
-
         document.querySelectorAll(".tab-btn")[1]
         .classList.add("active");
-
         document.querySelectorAll(".tab-btn")[0]
         .classList.remove("active");
     }
-
+    // SIGNUP
     function signup(){
-
         let email =
         document.getElementById("signupEmail").value;
-
         let password =
         document.getElementById("signupPassword").value;
-
-        localStorage.setItem("email", email);
-
-        localStorage.setItem("password", password);
-
-        alert("Signup Successful");
-
-        showLogin();
+        auth.createUserWithEmailAndPassword(email,password)
+        .then(()=>{
+            alert("Account Created Successfully");
+            window.location.href = "index.html";
+        })
+        .catch((error)=>{
+            document.getElementById("error")
+            .innerHTML = error.message;
+        });
     }
-
+    // LOGIN
     function login(){
-
         let email =
         document.getElementById("loginEmail").value;
-
         let password =
         document.getElementById("loginPassword").value;
-
-        let savedEmail =
-        localStorage.getItem("email");
-
-        let savedPassword =
-        localStorage.getItem("password");
-
-        if(email === savedEmail &&
-           password === savedPassword){
-
+        auth.signInWithEmailAndPassword(email,password)
+        .then(()=>{
             alert("Login Successful");
-
             window.location.href = "index.html";
-        }
-
-        else{
-
-            document.getElementById("error").innerHTML =
-            "Invalid Email or Password";
-        }
+        })
+        .catch((error)=>{
+            document.getElementById("error")
+            .innerHTML = error.message;
+        });
     }
-
-    function googleLogin(){
-
-        alert("Google Login Demo");
-
-        window.location.href = "index.html";
-    }
-
 </script>
-
 </body>
 </html>
