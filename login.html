@@ -1,69 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
+
     <title>MONSOON TOURISM LOGIN</title>
+
     <link rel="preconnect"
           href="https://fonts.googleapis.com">
+
     <link rel="preconnect"
           href="https://fonts.gstatic.com"
           crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
           rel="stylesheet">
-    <!-- FIREBASE -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
     <style>
+
         *{
             margin:0;
             padding:0;
             box-sizing:border-box;
             font-family:'Poppins',sans-serif;
         }
+
         body{
             height:100vh;
             display:flex;
             justify-content:center;
             align-items:center;
-            overflow:hidden;
             background:linear-gradient(135deg,#001219,#005f73,#0a9396,#94d2bd);
-            position:relative;
-        }
-        body::before,
-        body::after{
-            content:"";
-            position:absolute;
-            width:500px;
-            height:500px;
-            border-radius:50%;
-            background:rgba(255,255,255,0.08);
-            animation:float 8s infinite alternate ease-in-out;
-        }
-
-        body::before{
-            top:-200px;
-            left:-150px;
-        }
-
-        body::after{
-            bottom:-200px;
-            right:-150px;
-            animation-delay:2s;
-        }
-
-        @keyframes float{
-
-            from{
-                transform:translateY(0px)
-                          rotate(0deg);
-            }
-
-            to{
-                transform:translateY(40px)
-                          rotate(20deg);
-            }
+            overflow:hidden;
         }
 
         .login-box{
@@ -78,34 +50,23 @@
 
             border-radius:25px;
 
-            border:1px solid rgba(255,255,255,0.2);
-
-            box-shadow:0 15px 40px rgba(0,0,0,0.3);
             color:white;
-            animation:fadeIn 1s ease;
+
+            box-shadow:0 10px 30px rgba(0,0,0,0.3);
         }
-        @keyframes fadeIn{
-            from{
-                opacity:0;
-                transform:translateY(30px);
-            }
-            to{
-                opacity:1;
-                transform:translateY(0);
-            }
-        }
+
         h1{
             text-align:center;
             margin-bottom:10px;
             font-size:34px;
-            font-weight:700;
         }
+
         .subtitle{
             text-align:center;
             margin-bottom:30px;
             color:#e0fbfc;
-            font-size:14px;
         }
+
         .tabs{
             display:flex;
             margin-bottom:25px;
@@ -113,52 +74,81 @@
             border-radius:12px;
             overflow:hidden;
         }
+
         .tab-btn{
+
             flex:1;
+
             padding:12px;
+
             border:none;
+
             background:transparent;
+
             color:white;
+
             cursor:pointer;
+
             font-size:15px;
-            transition:0.3s;
         }
+
         .active{
             background:#00b4d8;
         }
+
         .form{
             display:flex;
             flex-direction:column;
         }
+
         input{
+
             width:100%;
+
             padding:15px;
-            border:none;
-            border-radius:12px;
+
             margin-bottom:20px;
+
+            border:none;
+
+            border-radius:12px;
+
             background:rgba(255,255,255,0.2);
+
             color:white;
+
             font-size:15px;
+
             outline:none;
         }
+
         input::placeholder{
-            color:#d9d9d9;
-        }
-        .main-btn{
-            width:100%;
-            padding:15px;
-            border:none;
-            border-radius:12px;
-            background:linear-gradient(to right,#00b4d8,#0077b6);
-            color:white;
-            font-size:16px;
-            font-weight:600;
-            cursor:pointer;
-            transition:0.3s;
+            color:#ddd;
         }
 
-        .main-btn:hover{
-            transform:translateY(-2px);
+        button{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:linear-gradient(to right,#00b4d8,#0077b6);
+
+            color:white;
+
+            font-size:16px;
+
+            font-weight:600;
+
+            cursor:pointer;
+        }
+
+        button:hover{
+            opacity:0.9;
         }
 
         .hidden{
@@ -172,8 +162,6 @@
             text-align:center;
 
             color:#ffb3b3;
-
-            font-size:14px;
         }
 
     </style>
@@ -213,19 +201,16 @@
     <div id="loginForm"
          class="form">
 
-        <input type="email"
-               id="loginEmail"
-               placeholder="Enter Email">
+        <input type="text"
+               id="loginUsername"
+               placeholder="Enter Username">
 
         <input type="password"
                id="loginPassword"
                placeholder="Enter Password">
 
-        <button class="main-btn"
-                onclick="login()">
-
-            Sign In
-
+        <button onclick="login()">
+            Login
         </button>
 
     </div>
@@ -236,22 +221,15 @@
          class="form hidden">
 
         <input type="text"
-               id="signupName"
-               placeholder="Full Name">
-
-        <input type="email"
-               id="signupEmail"
-               placeholder="Enter Email">
+               id="signupUsername"
+               placeholder="Create Username">
 
         <input type="password"
                id="signupPassword"
                placeholder="Create Password">
 
-        <button class="main-btn"
-                onclick="signup()">
-
+        <button onclick="signup()">
             Create Account
-
         </button>
 
     </div>
@@ -261,29 +239,6 @@
 </div>
 
 <script>
-
-    // FIREBASE CONFIG
-
-    const firebaseConfig = {
-
-        apiKey: "YOUR_API_KEY",
-
-        authDomain: "YOUR_PROJECT.firebaseapp.com",
-
-        projectId: "YOUR_PROJECT_ID",
-
-        storageBucket: "YOUR_PROJECT.appspot.com",
-
-        messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-
-        appId: "YOUR_APP_ID"
-    };
-
-    // INITIALIZE FIREBASE
-
-    firebase.initializeApp(firebaseConfig);
-
-    const auth = firebase.auth();
 
     // SHOW LOGIN
 
@@ -301,49 +256,89 @@
         document.querySelectorAll(".tab-btn")[1]
         .classList.remove("active");
     }
+
     // SHOW SIGNUP
+
     function showSignup(){
+
         document.getElementById("signupForm")
         .classList.remove("hidden");
+
         document.getElementById("loginForm")
         .classList.add("hidden");
+
         document.querySelectorAll(".tab-btn")[1]
         .classList.add("active");
+
         document.querySelectorAll(".tab-btn")[0]
         .classList.remove("active");
     }
-    // SIGNUP
+
+    // CREATE ACCOUNT
+
     function signup(){
-        let email =
-        document.getElementById("signupEmail").value;
+
+        let username =
+        document.getElementById("signupUsername").value;
+
         let password =
         document.getElementById("signupPassword").value;
-        auth.createUserWithEmailAndPassword(email,password)
-        .then(()=>{
-            alert("Account Created Successfully");
-            window.location.href = "index.html";
-        })
-        .catch((error)=>{
+
+        if(username === "" ||
+           password === ""){
+
             document.getElementById("error")
-            .innerHTML = error.message;
-        });
+            .innerHTML =
+            "Please fill all fields";
+
+            return;
+        }
+
+        // STORE ACCOUNT
+
+        localStorage.setItem("tourismUsername",username);
+
+        localStorage.setItem("tourismPassword",password);
+
+        alert("Account Created Successfully");
+
+        showLogin();
     }
+
     // LOGIN
+
     function login(){
-        let email =
-        document.getElementById("loginEmail").value;
+
+        let username =
+        document.getElementById("loginUsername").value;
+
         let password =
         document.getElementById("loginPassword").value;
-        auth.signInWithEmailAndPassword(email,password)
-        .then(()=>{
+
+        let savedUsername =
+        localStorage.getItem("tourismUsername");
+
+        let savedPassword =
+        localStorage.getItem("tourismPassword");
+
+        if(username === savedUsername &&
+           password === savedPassword){
+
             alert("Login Successful");
+
             window.location.href = "index.html";
-        })
-        .catch((error)=>{
+        }
+
+        else{
+
             document.getElementById("error")
-            .innerHTML = error.message;
-        });
+            .innerHTML =
+            "Invalid Username or Password";
+        }
     }
+
 </script>
+
 </body>
+
 </html>
